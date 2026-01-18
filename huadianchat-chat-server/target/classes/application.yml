@@ -1,0 +1,85 @@
+
+spring:
+  application:
+    name: huadianchat
+
+
+  datasource:
+    url: jdbc:mysql://36.150.231.63:3306/mallchat?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: weihe0628
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  redis:
+    host: 36.150.231.63
+    port: 6379
+    database: 0
+    timeout: 1800000
+    password: 123456
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+
+wx:
+  mp:
+    callback: http://36.150.231.63:82 #服务器改36.150.231.63
+    configs:
+      - appId: wx48c6d2b76073a60f
+        secret: 39896c89b2e7b6a64cb668697e17a66f
+        token: huadian
+server:
+  port: 82
+
+jwt:
+  secret: 12srtgdf213
+rocketmq:
+  name-server: 36.150.231.63:9876
+  producer:
+    group: websocket_push
+    access-key: mallchat
+    secret-key: 12345678
+  consumer:
+    group: websocket_push_group
+    access-key: mallchat
+    secret-key: 12345678
+
+langchain4j:
+  community:
+    models:
+      dashscope:
+        chat-model:
+          api-key: "sk-d8f0c36f08564c789039f3febde1be20"
+          model-name: "qwen-max"
+
+
+# 线程池配置
+thread:
+  pool:
+    executor:
+      config:
+        core-pool-size: 20
+        max-pool-size: 50
+        keep-alive-time: 5000
+        block-queue-size: 5000
+        policy: CallerRunsPolicy
+
+# 动态线程池管理配置
+dynamic:
+  thread:
+    pool:
+      config:
+        # 状态；true = 开启、false 关闭
+        enabled: true
+        # redis host
+        host: 36.150.231.63
+        # redis port
+        port: 6379
+#        password:
+        password: 123456
+
+
+

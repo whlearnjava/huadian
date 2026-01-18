@@ -1,0 +1,11 @@
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\annotation\SecureInvoke.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\domain\entity\SecureInvokeRecord.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\annotation\SecureInvokeConfigurer.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\aspect\SecureInvokeAspect.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\service\SecureInvokeService.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\domain\dto\SecureInvokeDTO.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\config\TransactionAutoConfiguration.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\dao\SecureInvokeRecordDao.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\mapper\SecureInvokeRecordMapper.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\service\MQProducer.java
+D:\MavenProject\huadianchat\huadianchat-framwork\huadianchat-transaction\src\main\java\com\itheima\huadian\transaction\service\SecureInvokeHolder.java

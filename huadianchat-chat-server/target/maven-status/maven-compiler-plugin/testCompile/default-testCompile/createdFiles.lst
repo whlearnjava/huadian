@@ -1,0 +1,5 @@
+com\itheima\huadianchat\common\LLMTest.class
+com\itheima\huadianchat\common\AIServiceTest.class
+com\itheima\huadianchat\common\MybatisGenerator.class
+com\itheima\huadianchat\common\RocketMQ.class
+com\itheima\huadianchat\common\DaoTest.class

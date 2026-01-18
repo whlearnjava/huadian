@@ -1,0 +1,31 @@
+package com.itheima.huadianchat.common.common.event;
+
+import com.itheima.huadianchat.common.chat.domain.entity.GroupMember;
+import com.itheima.huadianchat.common.chat.domain.entity.RoomGroup;
+import lombok.Getter;
+import org.springframework.context.ApplicationEvent;
+
+import java.util.List;
+
+/**
+ * ClassName: GroupMemberAddEvent
+ * Package: com.itheima.huadianchat.common.common.event
+ * Description:
+ *
+ * @Author 看到风
+ * @Create 2025/8/7 9:06
+ * @Version 1.0
+ */
+@Getter
+public class GroupMemberAddEvent  extends ApplicationEvent {
+    private final List<GroupMember> memberList;
+    private final RoomGroup roomGroup;
+    private final Long inviteUid;
+
+    public GroupMemberAddEvent(Object source, RoomGroup roomGroup, List<GroupMember> memberList, Long inviteUid) {
+        super(source);
+        this.memberList = memberList;
+        this.roomGroup = roomGroup;
+        this.inviteUid = inviteUid;
+    }
+}
