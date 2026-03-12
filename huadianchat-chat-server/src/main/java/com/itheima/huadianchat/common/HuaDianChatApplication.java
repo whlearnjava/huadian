@@ -1,6 +1,7 @@
 package com.itheima.huadianchat.common;
 
 import org.apache.rocketmq.spring.autoconfigure.RocketMQAutoConfiguration;
+import org.mybatis.spring.annotation.MapperScan;
 import org.redisson.spring.starter.RedissonAutoConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration;
@@ -23,6 +24,7 @@ import org.springframework.context.annotation.Import;
 @ComponentScan(basePackages = "com.itheima.huadianchat") // 确保配置类路径被扫描到
 @ServletComponentScan
 @Import(RocketMQAutoConfiguration.class)
+@MapperScan({"com.itheima.huadianchat.**.mapper", "com.itheima.huadianchat.**.dao"})
 //@EnableAutoConfiguration
 public class HuaDianChatApplication {
     public static void main(String[] args) {

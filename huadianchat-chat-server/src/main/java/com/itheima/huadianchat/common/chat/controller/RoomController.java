@@ -40,7 +40,7 @@ import java.util.List;
 @RequestMapping("/capi/room")
 @Api(tags = "聊天室相关接口")
 @Slf4j
-public class RoomController {
+public class  RoomController {
     @Autowired
     private RoomAppService roomService;
     @Autowired

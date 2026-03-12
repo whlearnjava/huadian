@@ -9,7 +9,13 @@ spring:
     username: root
     password: weihe0628
     driver-class-name: com.mysql.cj.jdbc.Driver
-
+    hikari:
+      maximum-pool-size: 100          # 根据数据库最大连接数调整
+      minimum-idle: 20                 # 最小空闲连接
+      connection-timeout: 30000        # 连接超时（毫秒）
+      idle-timeout: 600000              # 空闲超时
+      max-lifetime: 1800000             # 最大生命周期
+      pool-name: MyHikariPool
   redis:
     host: 36.150.231.63
     port: 6379
@@ -80,6 +86,17 @@ dynamic:
         port: 6379
 #        password:
         password: 123456
+
+## logstash部署的服务器IP
+#logstash:
+#  host: 36.150.231.63
+#
+#
+# #日志
+#logging:
+#  level:
+#    root: info
+#  config: classpath:logback-spring-dev.xml
 
 
 

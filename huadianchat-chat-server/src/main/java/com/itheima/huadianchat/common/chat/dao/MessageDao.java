@@ -33,9 +33,18 @@ public class MessageDao extends ServiceImpl<MessageMapper, Message> {
             wrapper.eq(Message::getRoomId, roomId);
             wrapper.eq(Message::getStatus, MessageStatusEnum.NORMAL.getStatus());
             wrapper.le(Objects.nonNull(lastMsgId), Message::getId, lastMsgId);
-        }, Message::getId);
+        }, Message::getId);//lastMsgId为null时不管什么人都从最后一条查
     }
-
+//    where room_id = ?
+//    and status = ?
+//    order by id desc
+//    limit pageSize
+//
+//    where room_id = ?
+//    and status = ?
+//    and id < ?
+//    order by id desc
+//    limit pageSize
     /**
      * 乐观更新消息类型
      */

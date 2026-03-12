@@ -18,7 +18,7 @@ import org.springframework.data.redis.connection.BitFieldSubCommands;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.*;;
+import java.time.*;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -27,6 +27,9 @@ import java.util.List;
 @RequiredArgsConstructor
 public class ISignRecordServiceImpl implements ISignRecordService {
     private final StringRedisTemplate redisTemplate;
+
+    @Autowired
+    private PointsRecordMapper pointsRecordMapper;
 
     @Override
     public SignResultVO addSignRecord() {
@@ -37,7 +40,7 @@ public class ISignRecordServiceImpl implements ISignRecordService {
         //1.2获得当前的日期
         LocalDate now = LocalDate.now();
         //1.3拼接key
-        String key = RedisKey.SIGN_RECORD_KEY_PREFIX + userId + DateUtils.format(now, DateUtils.SIGN_DATE_SUFFIX_FORMATTER );
+        String key = RedisKey.getKey(RedisKey.SIGN_RECORD_KEY_PREFIX, userId, DateUtils.format(now, DateUtils.SIGN_DATE_SUFFIX_FORMATTER));
         //1.4计算offset
         int offset = now.getDayOfMonth() - 1;
         //1.5保存
@@ -48,6 +51,8 @@ public class ISignRecordServiceImpl implements ISignRecordService {
         //2.统计连续签到的天数
         int signDays = countSignDays(key, now.getDayOfMonth());
         int rewardPoints = 0;
+
+        //额外奖励
         switch (signDays) {
             case 7:
                 rewardPoints = 10;
@@ -61,11 +66,12 @@ public class ISignRecordServiceImpl implements ISignRecordService {
         }
 
         //3.TODO 积分功能
+        addPointRecord(userId,1,5+rewardPoints);
 
         //4.封装vo,返回
         SignResultVO vo = new SignResultVO();
         vo.setSignDays(signDays);
-        vo.setRewardPoints(rewardPoints);
+        vo.setRewardPoints(5+rewardPoints);
         return vo;
     }
 
@@ -145,32 +151,33 @@ public class ISignRecordServiceImpl implements ISignRecordService {
 
     @Autowired
     PointsRecordMapper recordMapper;
-    public void addPointRecord(Long userId,Integer type,Integer points) {
-        //判断积分有没有到达上限
-        int maxPoints = 10;
+    public void addPointRecord(Long userId, Integer type, Integer points) {
+        int maxPoints = 100;
         int realPoints = points;
 
-        //积分有上限
-        if(maxPoints>0){
+        if (maxPoints > 0) {
             LocalDateTime now = LocalDateTime.now();
             LocalDateTime begin = DateUtils.getDayStartTime(now);
-            LocalDateTime end = DateUtils.getDayStartTime(now);
-            //查询今日积分
-           Integer todayPoint =  recordMapper.queryUserTodayPoint(userId,type,begin,end);
-            if(todayPoint>=maxPoints){
+            LocalDateTime end = DateUtils.getDayEndTime(now); // 注意：应该用结束时间，而非再次调用 getDayStartTime
+
+            // 查询今日积分，可能为 null
+            Integer todayPointObj = recordMapper.queryUserTodayPoint(userId, type, begin, end);
+            int todayPoint = todayPointObj != null ? todayPointObj : 0; // 处理 null
+
+            if (todayPoint >= maxPoints) {
                 return;
             }
-            if(todayPoint+points>maxPoints){
-                realPoints = maxPoints-todayPoint;
+            if (todayPoint + points > maxPoints) {
+                realPoints = maxPoints - todayPoint;
             }
-            //没有超上限或者没有积分上限保存记录
+
             PointsRecord record = new PointsRecord();
             record.setUserId(userId);
             record.setType(type);
             record.setPoints(realPoints);
             record.setCreateTime(new Date());
-
+            recordMapper.insertPointsRecord(record);
         }
-
     }
+
 }

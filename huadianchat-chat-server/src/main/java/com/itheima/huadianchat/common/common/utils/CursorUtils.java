@@ -46,7 +46,7 @@ public class CursorUtils {
         Boolean isLast = result.size() != cursorPageBaseReq.getPageSize();
         return new CursorPageBaseResp<>(cursor, isLast, result);
     }
-
+//SELECT * FROM contact WHERE uid = 1 ORDER BY active_time DESC LIMIT 2
     public static <T> CursorPageBaseResp<T> getCursorPageByMysql(IService<T> mapper, CursorPageBaseReq request, Consumer<LambdaQueryWrapper<T>> initWrapper, SFunction<T, ?> cursorColumn) {
         //游标字段类型
         Class<?> cursorType = LambdaUtils.getReturnType(cursorColumn);

@@ -1,0 +1,12 @@
+{
+    "java.compile.nullAnalysis.mode": "automatic",
+    "java.jdt.ls.java.home": "D:/jdk/jdk17",
+    "java.configuration.runtimes": [
+        {
+            "name": "JavaSE-17",
+            "path": "D:/jdk/jdk17",
+            "default": true
+        }
+    ],
+    "maven.terminal.useJavaHome": true
+}

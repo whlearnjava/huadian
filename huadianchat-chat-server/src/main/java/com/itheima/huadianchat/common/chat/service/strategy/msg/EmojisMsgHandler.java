@@ -1,6 +1,6 @@
 package com.itheima.huadianchat.common.chat.service.strategy.msg;
 
-;
+
 import com.itheima.huadianchat.common.chat.dao.MessageDao;
 import com.itheima.huadianchat.common.chat.domain.entity.Message;
 import com.itheima.huadianchat.common.chat.domain.entity.msg.EmojisMsgDTO;

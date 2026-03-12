@@ -2,7 +2,6 @@ package com.itheima.huadianchat.common.chat.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.itheima.huadianchat.common.chat.domain.entity.PointsRecord;
-import com.itheima.huadianchat.common.chat.domain.entity.RoomFriend;
 import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Param;
@@ -14,9 +13,9 @@ import java.util.List;
 
 @Mapper
 public interface PointsRecordMapper extends BaseMapper<PointsRecord> {
-    @Select("SELECT SUM(points) FROM points_record WHERE user_id  = #{userId} AND type =#{type} AND create_time >= #{begin} AND create_time<= #{end}")
-    int queryUserTodayPoint(@Param("userId") Long userId, @Param("type") Integer type, @Param("begin") LocalDateTime begin, @Param("end") LocalDateTime end);
-
+    @Select("SELECT SUM(points) FROM points_record WHERE user_id = #{userId} AND type = #{type} AND create_time >= #{begin} AND create_time <= #{end}")
+    Integer queryUserTodayPoint(@Param("userId") Long userId, @Param("type") Integer type,
+                                @Param("begin") LocalDateTime begin, @Param("end") LocalDateTime end);
 
      //插入积分记录（如果需要手动插入）
 

@@ -1,6 +1,6 @@
 package com.itheima.huadianchat.common.common.event.listener;
 
-;
+
 import com.itheima.huadianchat.common.common.event.UserOnlineEvent;
 import com.itheima.huadianchat.common.user.dao.UserDao;
 import com.itheima.huadianchat.common.user.domain.entity.User;
